@@ -183,6 +183,7 @@ wc -l Minus_genes.txt
 sed '250!d' mgGenes.txt
 # MG_228  274653  275135  +       dhfR
 ```
+
 ### 26. Exit the screen.
 
-Press ctrl-A d to detach from the screen. Or ctrl-d to terminate the screen.
+Press ctrl-a+d to detach from the screen. Or ctrl-d to terminate the screen.
