@@ -105,7 +105,7 @@ head mgGenes.txt
 # MG_007  9156    9920    +
 # MG_008  9923    11251   +
 # MG_009  11251   12039   +
-#MG_010  12068   12724   +
+# MG_010  12068   12724   +
 
 tail mgGenes.txt
 # MG_462  566186  567640  -       gltX
@@ -163,6 +163,7 @@ grep "+" mgGenes.txt > Plus_genes.txt
 
 ```
 grep "-" mgGenes | cut -f 2- > Minus_genes.txt
+```
 
 ### 24. Count the number of genes again in both the files.
 
