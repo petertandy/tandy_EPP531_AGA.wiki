@@ -65,7 +65,7 @@ Files were downloaded from the provided google drive link and TARed together for
 ### 12. Import the folder to the current working directory.	
 	
 ```
-scp <my computer's address:/path/to/data_folder> ptandy@sphinx.ag.utk.edu:/pickett_sphinx/projects/EPP531_AGA/ptandy/Commandline_Lab/
+scp <my computer's address:/path/to/data_folder> ./
 tar -xvf data_folder
 ```
 
