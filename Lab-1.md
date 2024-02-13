@@ -162,7 +162,7 @@ grep "+" mgGenes.txt > Plus_genes.txt
 ### 23. Extract the "-" genes excluding the gene names into new file "Minus_genes.txt".
 
 ```
-grep "-" mgGenes | cut -f 2- > Minus_genes.txt
+grep "-" mgGenes.txt | cut -f 2- > Minus_genes.txt
 ```
 
 ### 24. Count the number of genes again in both the files.
