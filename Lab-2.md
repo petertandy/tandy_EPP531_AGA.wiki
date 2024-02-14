@@ -77,5 +77,5 @@ cp ../Araport11_pep_20220914.gz
 gunzip Araport11_pep_20220914.gz
 spack load diamond@2.0.15
 diamond makedb --db zebrafish --in zebrafish
-diamond blastp --db zebrafish --in Araport11_pep_20220914 --out ara_vs_zebra.txt
+diamond blastp --db zebrafish --query Araport11_pep_20220914 --out ara_vs_zebra.txt
 ```
