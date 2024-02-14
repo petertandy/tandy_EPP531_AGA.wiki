@@ -25,14 +25,14 @@ ls -lAhF
 ### 5. Make a text file named "Text_1.txt" and write "Welcome to Applied Genome Analytics" into it.
 
 ```
-nano Text_1.txt <type into the editor "Welcome to Applied Genome Analytics">
+echo "Welcome to Applied Genome Analytics" > Text_1.txt
 ```
 
 ### 6. Save the file.
 
-```
-ctrl-x <confirm save>
-```
+No need with the approach shown in 5.
+If you are using nano, press ctrl-x to save and quit.
+If you are using vim, exit insert mode if you are still in insert mode with escape, then type the Ex command :wq to **w**rite the file to disk and **q**uit.
 
 ### 7. Rename the file to "Myfile_1.txt".
 
@@ -55,20 +55,18 @@ rm Myfile_1.txt
 ### 10. Import the file "Myfile_1.txt" from local to Sphinx.
 
 ```
-scp <my compter's address:/path/to/Myfile_1.txt> ptandy@sphinx.ag.utk.edu:/pickett_sphinx/projects/EPP531_AGA/ptandy/Commandline_Lab/
+scp <my computer's address:/path/to/Myfile_1.txt> ptandy@sphinx.ag.utk.edu:/pickett_sphinx/projects/EPP531_AGA/ptandy/Commandline_Lab/
 ```
 
 ### 11. Download the data onto your computer.
 
-(Files are downloaded from the provided google drive link and TARed together)
+Files were downloaded from the provided google drive link and TARed together for convenience.
 
 ### 12. Import the folder to the current working directory.	
 	
 ```
-scp <my computer's address:/path/to/data.tar> ptandy@sphinx.ag.utk.edu:/pickett_sphinx/projects/EPP531_AGA/ptandy/Commandline_Lab/
-tar -xf data.tar
-cd data
-unzip \*.zip
+scp <my computer's address:/path/to/data_folder> ./
+tar -xvf data_folder
 ```
 
 ### 13. count the number of files in the folder.
@@ -87,7 +85,6 @@ less mgGenes.txt
 ### 15. Count the number of genes in the file "mgGenes.txt".
 
 ```
-# there are no headers in this file, so every line represents a gene
 wc -l mgGenes.txt
 # 525 mgGenes.txt
 ```
@@ -121,6 +118,8 @@ tail mgGenes.txt
 ```
 
 ### 17. Count the no. of genes on positive strand in "mgGenes.txt".
+
+Column 4 has the strand info.
 
 ```
 cut -f 4 mgGenes.txt | grep "+" | wc -l
@@ -162,7 +161,7 @@ grep "+" mgGenes.txt > Plus_genes.txt
 ### 23. Extract the "-" genes excluding the gene names into new file "Minus_genes.txt".
 
 ```
-grep "-" mgGenes | cut -f 2- > Minus_genes.txt
+grep "-" mgGenes.txt | cut -f 2- > Minus_genes.txt
 ```
 
 ### 24. Count the number of genes again in both the files.
