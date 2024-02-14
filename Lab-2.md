@@ -70,12 +70,7 @@ blastp -db zebrafish.1.protein.faa -query mgProteome.fasta -out zebra_vs_mg.txt
 ### 10. Run the same commands using program "Diamond".
 
 ```
-mkdir diamond
-cd diamond
-cp ../zebrafish.1.protein.faa ./
-cp ../Araport11_pep_20220914.gz
-gunzip Araport11_pep_20220914.gz
 spack load diamond@2.0.15
-diamond makedb --db zebrafish --in zebrafish
+diamond makedb --db zebrafish --in zebrafish.1.protein.faa
 diamond blastp --db zebrafish --query Araport11_pep_20220914 --out ara_vs_zebra.txt
 ```
