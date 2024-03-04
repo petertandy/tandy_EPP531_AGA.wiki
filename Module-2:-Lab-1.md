@@ -1,6 +1,6 @@
 This lab covered the below steps. Because this lab was very straightforward, I have only changed small details from Dr. Yadav's [wiki page](https://github.com/Lavadav/EPP531_AGA/wiki/Module-2:-Lab-1).
 
-## Symbolically link data to current directore
+## Symbolically link data to current directory
 ### HiFi Data
 
 ```
@@ -41,7 +41,7 @@ apptainer exec -B $PWD /sphinx_local/images/longqc_latest.sif* longQC.py --versi
 Run LongQC
 
 ```
-apptainer exec -B $PWD, -B /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/PacBioHiFi/ /sphinx_local/images/longqc_latest.sif* longQC.py sampleqc -x pb-hifi -p 4 -o longqc_out/ m84109_240206_204137_s2.hifi_reads.bc2017.bam
+apptainer exec -B $PWD,/pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/PacBioHiFi/ /sphinx_local/images/longqc_latest.sif* longQC.py sampleqc -x pb-hifi -p 4 -o longqc_out/ m84109_240206_204137_s2.hifi_reads.bc2017.bam
 ```
 
 ### [LongQc Result](https://html-preview.github.io/?url=https://github.com/petertandy/tandy_EPP531_AGA/blob/main/Module-2%3A-Lab-1/longqc_summary.html)
