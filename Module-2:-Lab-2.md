@@ -54,6 +54,6 @@ Next Step is removal of Chloroplast and Mitochondria sequences. Sassafras has ch
 ### Find the Mitochondrial genome for the closest relative of _Sassafras albidum_?
 
 My first candidate pulled out of the metaphorical hat would be (_Cinnamomum camphora_)[https://www.ncbi.nlm.nih.gov/nuccore/PP098734.1].
-Based on the literature, genus _Sassafras_ appears to be more closely related to the genus _Cinnamomum_ members of the Laurales (Nie _et al._, 2007; Zhang _et al._, 2023).
+Based on a quick search in the literature, genus _Sassafras_ appears to be more closely related to the genus _Cinnamomum_ members of the Laurales (Nie _et al._, 2007; Zhang _et al._, 2023).
 - Nie, Ze-Long & Wen, Jun & Sun, Hang. (2007). Phylogeny and biogeography of Sassafras (Lauraceae) disjunct between eastern Asia and eastern North America. Plant Systematics and Evolution. 267. 191-203. 10.1007/s00606-007-0550-1. 
 - Zhang Y, Zhou J, Tng DYP, Wang S, Wang Y, Peng Y, Liu H, Wang Z. Phylogeny and Systematics of Sassafras (Lauraceae), an Interesting Genus with Disjunct Distributions in Eastern North America and East Asia. Plants (Basel). 2023 Mar 22;12(6):1419. doi: 10.3390/plants12061419. PMID: 36987107; PMCID: PMC10058790.
