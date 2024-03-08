@@ -48,20 +48,20 @@ The stats below are from assemblies that are 80x coverage, and using an estimate
 
 #### 0.4
 
-[Hap1](https://github.com/petertandy/tandy_EPP531_AGA/blob/main/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.4_group.hic_hap1.p_ctg.stats.txt)
+[Hap1](https://github.com/petertandy/tandy_EPP531_AGA/blob/05662092e75a7b2f08194655c6d8b14962102b66/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.4_group.hic.hap1.p_ctg.stats.txt)
 
-[Hap2](https://github.com/petertandy/tandy_EPP531_AGA/blob/main/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.4_group.hic_hap2.p_ctg.stats.txt)
+[Hap2](https://github.com/petertandy/tandy_EPP531_AGA/blob/05662092e75a7b2f08194655c6d8b14962102b66/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.4_group.hic.hap2.p_ctg.stats.txt)
 
 
 #### 0.45
 
-[Hap1](https://github.com/petertandy/tandy_EPP531_AGA/blob/main/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.45_group.hic_hap1.p_ctg.stats.txt)
+[Hap1](https://github.com/petertandy/tandy_EPP531_AGA/blob/05662092e75a7b2f08194655c6d8b14962102b66/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.45_group.hic_hap1.p_ctg.stats.txt)
 
-[Hap2](https://github.com/petertandy/tandy_EPP531_AGA/blob/main/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.45_group.hic_hap2.p_ctg.stats.txt)
+[Hap2](https://github.com/petertandy/tandy_EPP531_AGA/blob/05662092e75a7b2f08194655c6d8b14962102b66/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.45_group.hic_hap2.p_ctg.stats.txt)
 
 
 #### 0.5
 
-[Hap1](https://github.com/petertandy/tandy_EPP531_AGA/blob/main/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.5_group.hic_hap1.p_ctg.stats.txt)
+[Hap1](https://github.com/petertandy/tandy_EPP531_AGA/blob/05662092e75a7b2f08194655c6d8b14962102b66/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.5_group.hic.hap1.p_ctg.stats.txt)
 
-[Hap2](https://github.com/petertandy/tandy_EPP531_AGA/blob/main/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.5_group.hic_hap2.p_ctg.stats.txt)
+[Hap2](https://github.com/petertandy/tandy_EPP531_AGA/blob/05662092e75a7b2f08194655c6d8b14962102b66/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.5_group.hic.hap2.p_ctg.stats.txt)
