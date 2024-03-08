@@ -34,10 +34,10 @@ This gives Java permission to allocate more heap memory up to 10 gigabytes, whic
 
 ```
 # haplotype 1
-/sphinx_local/software/bbmap/stats.sh -Xmx10G in=Sassafras_V1.0_with_Hi-C_30X.hic.hap1.p_ctg.fasta > Sassafras_V1.0_with_Hi-C_80X.hic.hap1.p_ctg.stats.txt
+/sphinx_local/software/bbmap/stats.sh -Xmx10G in=Sassafras_V1.0_with_Hi-C_1700_0.4_group.hic.hap1.p_ctg.fa > Sassafras_V1.0_with_Hi-C_1700_0.4_group.hic.hap1.p_ctg.stats.sh
 
 # haplotype 2
-/sphinx_local/software/bbmap/stats.sh -Xmx10G in=Sassafras_V1.0_with_Hi-C_30X.hic.hap2.p_ctg.fasta > Sassafras_V1.0_with_Hi-C_80X.hic.hap2.p_ctg.stats.txt
+/sphinx_local/software/bbmap/stats.sh -Xmx10G in=Sassafras_V1.0_with_Hi-C_1700_0.4_group.hic.hap2.p_ctg.fa > Sassafras_V1.0_with_Hi-C_1700_0.4_group.hic.hap2.p_ctg.stats.sh
 ```
 
 
