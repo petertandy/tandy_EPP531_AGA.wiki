@@ -1,32 +1,67 @@
-2# Hifiasm Assembly
-
-## Sassafras Chromosome Number: 2n=48
+# Hifiasm Assembly
 
 ## 1. Convert Hifiasm output to FASTA file
 
-This oneliner changes graphical fasta simple fasta format. We will do it with both haplotypes.
+This oneliner converts a graphical FASTA file to a typical FASTA file format:
+
+```
+awk '/^S/ {print ">"$2; print $3 }' graphical_in.gfa > typical_out.fa
+```
+
+`/^S/` defines where awk will perform the script with a regex match. In this case, only line that start with "S".
+Then, it prints a `>` character, and then the second string of the line (the set of characters after the first whitespace).
+In this case, that will be the name of the read. Then it will print the third string on a new line (the nucleotides).
+This will occur for all lines starting with `S`, producing a typical FASTA format file.
+
+We will do that with both haplotype files produced by hifiasm.
 
 ```
 # haplotype 1
-awk '/^S/{print ">"$2;$3}' Sassafras_V1.0_with_Hi-C_30X.hic.hap1.p_ctg.gfa > Sassafras_V1.0_with_Hi-C_80X.hic.hap1.p_ctg.fa
+awk '/^S/ { print ">"$2; print $3 }' Sassafras_V1.0_with_Hi-C_1700_0.4_group.hic.hap1.p_ctg.gfa > Sassafras_V1.0_with_Hi-C_1700_0.4_group.hic.hap1.p_ctg.fa
 
 # haplotype 2
-awk '/^S/{print ">"$2;$3}' Sassafras_V1.0_with_Hi-C_30X.hic.hap2.p_ctg.gfa > Sassafras_V1.0_with_Hi-C_80X.hic.hap2.p_ctg.fa
+awk '/^S/ { print ">"$2; print $3 }' Sassafras_V1.0_with_Hi-C_1700_0.4_group.hic.hap2.p_ctg.gfa > Sassafras_V1.0_with_Hi-C_1700_0.4_group.hic.hap2.p_ctg.fa
 ```
+
+We do this for all three sets of data we are testing, the 0.4, 0.45, and 0.5 identity thresholds for removing duplicates.
+For brevity, those commands are not shown here.
+
 
 ## 2. Generate stats for the Hifiasm assembly
 
-We can use BBMap to create stats for our fasta files.
+We can use BBMap to create stats for our fasta files. Make sure to use the `-Xmx10G` option.
+This gives Java permission to allocate more heap memory up to 10 gigabytes, which it will need to run this script.
 
 ```
 # haplotype 1
-/sphinx_local/software/bbmap/stats.sh -Xmx10g in=Sassafras_V1.0_with_Hi-C_30X.hic.hap1.p_ctg.fasta > Sassafras_V1.0_with_Hi-C_80X.hic.hap1.p_ctg.stats.txt
+/sphinx_local/software/bbmap/stats.sh -Xmx10G in=Sassafras_V1.0_with_Hi-C_30X.hic.hap1.p_ctg.fasta > Sassafras_V1.0_with_Hi-C_80X.hic.hap1.p_ctg.stats.txt
 
 # haplotype 2
-/sphinx_local/software/bbmap/stats.sh -Xmx10g in=Sassafras_V1.0_with_Hi-C_30X.hic.hap2.p_ctg.fasta > Sassafras_V1.0_with_Hi-C_80X.hic.hap2.p_ctg.stats.txt
+/sphinx_local/software/bbmap/stats.sh -Xmx10G in=Sassafras_V1.0_with_Hi-C_30X.hic.hap2.p_ctg.fasta > Sassafras_V1.0_with_Hi-C_80X.hic.hap2.p_ctg.stats.txt
 ```
 
-###BBMap stats
-[80x, 0.4, 1700](https://github.com/petertandy/tandy_EPP531_AGA/blob/main/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.4_group.hic_hap1.p_ctg.stats.txt)
-[80x, 0.45, 1700](https://github.com/petertandy/tandy_EPP531_AGA/blob/main/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.45_group.hic_hap1.p_ctg.stats.txt)
-[80x, 0.5, 1700](https://github.com/petertandy/tandy_EPP531_AGA/blob/main/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.5_group.hic_hap1.p_ctg.stats.txt)
+
+### BBMap stats
+
+The stats below are from assemblies that are 80x coverage, and using an estimated genome size parameter of 1700m.
+
+
+#### 0.4
+
+[Hap1](https://github.com/petertandy/tandy_EPP531_AGA/blob/main/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.4_group.hic_hap1.p_ctg.stats.txt)
+
+[Hap2](https://github.com/petertandy/tandy_EPP531_AGA/blob/main/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.4_group.hic_hap2.p_ctg.stats.txt)
+
+
+#### 0.45
+
+[Hap1](https://github.com/petertandy/tandy_EPP531_AGA/blob/main/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.45_group.hic_hap1.p_ctg.stats.txt)
+
+[Hap2](https://github.com/petertandy/tandy_EPP531_AGA/blob/main/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.45_group.hic_hap2.p_ctg.stats.txt)
+
+
+#### 0.5
+
+[Hap1](https://github.com/petertandy/tandy_EPP531_AGA/blob/main/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.5_group.hic_hap1.p_ctg.stats.txt)
+
+[Hap2](https://github.com/petertandy/tandy_EPP531_AGA/blob/main/Module-2%3A-Lab-2/Sassafras_V1.0_with_Hi-C_1700_0.5_group.hic_hap2.p_ctg.stats.txt)
