@@ -5,4 +5,5 @@ Please use the nagivation panel on the right side to navigate to each lab.
 
 | Module | Lab # | Title |
 | --- | --- | --- |
-| 1 | 1 | [Command Line Lab](cli_lab) |
+| 1 | 1 | [Command Line p1](cli-1) |
+| 1 | 2 | [Command Line p2](cli-2) |
