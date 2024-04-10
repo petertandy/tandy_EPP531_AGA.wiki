@@ -33,9 +33,8 @@ fi
 spack load /ajwoixl
 
 # Create the database from the assembly
-BuildDatabase -name RedBud -engine ncbi Redbud_Genome_Hap2.fasta
+BuildDatabase -name Redbud -engine ncbi Redbud_Genome_Hap2.fasta
 ```
-
 
 ### Run RepeatModeler
 
@@ -44,8 +43,10 @@ Run RM on the database. This step will likely take a long time.
 A note about the `-pa` arg: this arg defines the number of parallel jobs at the RM level. RM will call the other tools in parallel up to the count passed to -pa. When RM calls RMBlast, it will use 4 cores; and when RM calls ABBlast, it will use 1 core. So, the number of cores expected to be in use for value x passed to -pa is $`x * 4`$
 
 ``` bash
-RepeatModeler -pa 3 -engine ncbi -database RedBud 2>&1 | tee 00_RedBud_repeatmodeler.log
+RepeatModeler -pa 3 -engine ncbi -database Redbud 2>&1 | tee 00_Redbud_repeatmodeler.log
 ```
+
+*In the final, use the `-LTRStruct` flag to attempt to find LTR sequences as well.*
 
 
 ## RepeatMasker
@@ -57,7 +58,7 @@ Concatenate the relevant libraries of repeats into one file for use in RepeatMas
 RM_lib="/pickett_shared/software/RepeatMasker/Libraries"
 cat "${RM_lib}/eudicotyledons-rm.fa \
 "${RM_lib}/RMRB.fasta \
-/pickett_sphinx/projects/EPP531_AGA/ptandy/share/repeatmodeler/RedBud-families.fa > RedBud_totalRepeatLib.fa
+Redbud-families.fa > Redbud_totalRepeatLib.fa
 ```
 
 
@@ -69,5 +70,5 @@ MASKER_DIR="/pickett_shared/software/RepeatMasker"
 if ! [[ "$PATH" =~ "$MASKER_DIR" ]]; then
 	PATH="${MASKER_DIR}:${PATH}"
 fi
-RepeatMasker -lib RedBud_totalRepeatLib.fa -e rmblast -pa 3 -nolow -xsmall -gff RedBud_chr_all.fasta >& RedBud_1.0.0_RMasker.out
+RepeatMasker -lib Redbud_totalRepeatLib.fa -e rmblast -pa 3 -nolow -xsmall -gff Redbud_Genome_Hap2.fasta >& RedBud_1.0.0_RMasker.out
 ```
