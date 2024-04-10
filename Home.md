@@ -7,3 +7,7 @@ Please use the nagivation panel on the right side to navigate to each lab.
 | --- | --- | --- |
 | 1 | 1 | [Command Line p1](cli-1) |
 | 1 | 2 | [Command Line p2](cli-2) |
+| --- | --- | --- |
+| --- | --- | --- |
+| 3 | 1 | [Genome Annotation](genome-annotation) |
+| --- | --- | --- |
