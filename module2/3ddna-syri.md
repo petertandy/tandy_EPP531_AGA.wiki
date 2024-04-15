@@ -14,14 +14,16 @@ spack load parallel
 
 ## Run 3D-DNA
 
-```
+In the new `3ddna` folder, run the [run-asm-pipeline.sh](https://github.com/petertandy/tandy_EPP531_AGA/blob/35739e74d98472452ad399a661d7d71c7c1cbea6/Module-2%3A-Lab-5/run-asm-pipeline.sh) script.
+
+``` bash
 bash /pickett_shared/software/3d-dna-201008/run-asm-pipeline.sh reference.fasta merged_nodups.txt
 ```
 
 
-## Run post-3D-DNA analysis
+## Finalize the 3D-DNA analysis
 
-```
+``` bash
 bash /pickett_shared/software/3d-dna-201008/finalize/finalize-output-w-stats.sh \
         -c 12 \
         -s 15000 \
@@ -34,17 +36,14 @@ bash /pickett_shared/software/3d-dna-201008/finalize/finalize-output-w-stats.sh 
 ```
 
 
-# Juicebox
+## Juicebox corrections
 
 Download and set up [Juicebox](https://github.com/aidenlab/Juicebox). [Juicebox Tutorial](https://www.youtube.com/watch?v=Nj7RhQZHM18)
 
 Correct any apparent issues with your assembly using Juicebox, then generate your corrected assembly:
 
 ``` bash
-bash /pickett_shared/software/3d-dna-201008/run-asm-pipeline-post-review.sh -r \
-Your_Assembly.final.review.assembly \
-Your_Assembly.fasta \
-merged_nodups.txt
+bash /pickett_shared/software/3d-dna-201008/run-asm-pipeline-post-review.sh -r Your_Assembly.final.review.assembly Your_Assembly.fasta merged_nodups.txt
 ```
 
 Rerun juicer with your new `merged_nodups.txt` from this step, visualize with Juicebox, and repeat until satisfied.
@@ -53,48 +52,49 @@ Rerun juicer with your new `merged_nodups.txt` from this step, visualize with Ju
 ## Assessing Completeness
 
 Run BUSCO on your new Genome Assembly
-```
+
+
 
 ## Comparing genomes with SyRi
 
 Make a directory for SyRi.
 
-```
+``` bash
 mkdir Syri
 ```
 
 Soft link your assembly.
 
-```
+``` bash
 ln -s path/to/hap?_subset_9.fasta .
 ```
 
 
 Align the two haplotype sequences using minimap2.
 
-```
+``` bash
 minimap2 -ax asm5 -t 5 hap1_subset_9.fa hap1_subset_9.fa > hap1-vs-hap2.sam
 ```
 
 
 Convert SAM to BAM
 
-```
-samtools view -b -@ 1 hap1-vs-hap2.sam > Dogwood_hap1-vs-hap2_Chr9.bam
+``` bash
+samtools view -O BAM -o Dogwood_hap1-vs-hap2.bam  hap1-vs-hap2.sam > Dogwood_hap1-vs-hap2_Chr9.bam
 ```
 
 
 Run SyRi
 
-```
+``` bash
 singularity exec -B $PWD /sphinx_local/images/syri_1.6.3--py38hdbdd923_2.sif syri -c Dogwood_hap1-vs-hap2_Chr9.bam -r hap1_subset_9.fa -q hap2_subset_9.fa -F B --cigar --nc 3
 ```
 
 
 Make a text file that defines the segments for the visualization
 
-```
-# genome.txt
+`genomes.txt`
+``` text
 hap1_subset_9.fa        Hap1_Chr09
 hap2_subset_9.fa        Hap2_Chr09
 ```
@@ -102,12 +102,13 @@ hap2_subset_9.fa        Hap2_Chr09
 
 Create your figure with plotsr
 
-```
+``` bash
 conda create -n plotsr
 conda activate plotsr
 conda install bioconda::plotsr
+```
 
-#Run Plotsr
+``` bash
 plotsr --sr syri.out --genomes genomes.txt -o ChBrave_chr9-vs-K2_chr9.png -H 8 -W 10 -d 300
 
 conda deactivate
