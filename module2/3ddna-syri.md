@@ -3,18 +3,21 @@
 
 ## Setup
 
+Make sure 3D-DNA is available on your system. Obtain it [here](https://github.com/aidenlab/3d-dna).
 
 ``` bash
+# create a directory for the project, and copy your relevant juicer results
 mkdir 3ddna
 cp path/to/juicer/aligned/merged_nodups.txt 3ddna/
 cp path/to/juicer/references/reference.fasta 3ddna/
 
+# make sure you have access to GNU Parallel
 spack load parallel
 ```
 
 ## Run 3D-DNA
 
-In the new `3ddna` folder, run the [run-asm-pipeline.sh](https://github.com/petertandy/tandy_EPP531_AGA/blob/35739e74d98472452ad399a661d7d71c7c1cbea6/Module-2%3A-Lab-5/run-asm-pipeline.sh) script.
+In the new `3ddna/` folder, run the [run-asm-pipeline.sh](https://github.com/aidenlab/3d-dna/blob/bdb5504cb9cf33c81ce458ff85e598f5de6ebd89/run-asm-pipeline.sh) script.
 
 ``` bash
 bash /pickett_shared/software/3d-dna-201008/run-asm-pipeline.sh reference.fasta merged_nodups.txt
@@ -32,15 +35,15 @@ bash /pickett_shared/software/3d-dna-201008/finalize/finalize-output-w-stats.sh 
         Your_Assembly.final.asm \
         Your_Assembly.final.fasta \
         final \
-        >& Your_Assembly.3d_dna_final.out
+        &> Your_Assembly.3d_dna_final.out
 ```
 
 
 ## Juicebox corrections
 
-Download and set up [Juicebox](https://github.com/aidenlab/Juicebox). [Juicebox Tutorial](https://www.youtube.com/watch?v=Nj7RhQZHM18)
+Download and set up [Juicebox](https://github.com/aidenlab/Juicebox). [Juicebox Tutorial Video](https://www.youtube.com/watch?v=Nj7RhQZHM18).
 
-Correct any apparent issues with your assembly using Juicebox, then generate your corrected assembly:
+Correct any apparent issues with the assembly using Juicebox, then generate a corrected assembly.
 
 ``` bash
 bash /pickett_shared/software/3d-dna-201008/run-asm-pipeline-post-review.sh -r Your_Assembly.final.review.assembly Your_Assembly.fasta merged_nodups.txt

@@ -70,5 +70,5 @@ MASKER_DIR="/pickett_shared/software/RepeatMasker"
 if ! [[ "$PATH" =~ "$MASKER_DIR" ]]; then
 	PATH="${MASKER_DIR}:${PATH}"
 fi
-RepeatMasker -lib Redbud_totalRepeatLib.fa -e rmblast -pa 3 -nolow -xsmall -gff Redbud_Genome_Hap2.fasta >& RedBud_1.0.0_RMasker.out
+RepeatMasker -lib Redbud_totalRepeatLib.fa -e rmblast -pa 3 -nolow -xsmall -gff Redbud_Genome_Hap2.fasta &> RedBud_1.0.0_RMasker.out
 ```
