@@ -38,6 +38,21 @@ singularity exec --cleanenv -B $PWD $BRAKER_SIF braker.pl \
 --species=Ccanadensis
 ```
 
+Glance at the stats in the resulting `braker.gff3`:
+
+``` bash
+cat braker.gff3 | awk '{a[$3]++}END{for(k in a){print k,a[k]}}'
+
+# output will look like this:
+# mRNA 23929
+# exon 130072
+# CDS 130072
+# intron 106143
+# gene 21339
+# start_codon 23924
+# stop_codon 23925
+```
+
 ## Run BUSCO to assess the quality of the output
 
 Use BUSCO on the `braker_out/braker.aa` file from the BRAKER output.
