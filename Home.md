@@ -13,3 +13,4 @@
 | 3 | 1 | [RepeatModeler & RepeatMasker](repeatmodeler-repeatmasker) |
 | 3 | 2 | [RNASeq Alignment](rnaseq-star) |
 | 3 | 3 | [Braker Annotation](braker.md) |
+| 3 | 4 | [EnTAP](entap.md) |
