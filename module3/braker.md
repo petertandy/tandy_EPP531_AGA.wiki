@@ -38,7 +38,7 @@ singularity exec --cleanenv -B $PWD $BRAKER_SIF braker.pl \
 --species=Ccanadensis
 ```
 
-## Run BUSCO to assess
+## Run BUSCO to assess the quality of the output
 
 Use BUSCO on the `braker_out/braker.aa` file from the BRAKER output.
 
@@ -51,5 +51,5 @@ conda activate busco # enter a conda env if that's your method for busco
 busco -i braker_out/braker.aa -m protein -l fabales_odb10 -c 5 -o fabales_output
 ```
 
-
 [Results Summary files Here](https://github.com/petertandy/tandy_EPP531_AGA/tree/06d847318d8c13668a1a2b27761e2a84e7c17011/Module-3%3A-Lab-3)
+
