@@ -61,7 +61,7 @@ bedtools bamtofastq -i m84109_240206_204137_s2.hifi_reads.bc2017.bam -fq sassafr
 ln -s /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/PacBioHiFi/sassafras_samtools_HiFI_reads.fq .
 ```
 
-### Step 3: QC of Hi-C Data 
+### Step 3: QC of Hi-C Data
 
 Load FastQC
 
@@ -110,6 +110,7 @@ sassafras_samtools_HiFI_reads.fq
 --h2 salbidum01_1334141_S3HiC_R2.fastq.gz \
 sassafras_samtools_HiFI_reads.fq
 ```
+
 
 # Install Conda
 First, go to [this page](https://docs.conda.io/projects/conda/en/latest/user-guide/install/linux.html) and download the Miniconda bash script in your home directory -
