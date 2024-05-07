@@ -2,10 +2,10 @@
 
 ## 1. Convert Hifiasm output to FASTA file
 
-This oneliner converts a graphical FASTA file to a typical FASTA file format:
+This oneliner converts the Graphical Fragment Assembly file to FASTA file format:
 
 ```
-awk '/^S/ {print ">"$2; print $3 }' graphical_in.gfa > typical_out.fa
+awk '/^S/ {print ">"$2; print $3 }' graphical_in.gfa > fasta_out.fa
 ```
 
 `/^S/` defines where awk will perform the script with a regex match. In this case, only lines that start with `S`.
@@ -13,7 +13,7 @@ Then, it prints a `>` character, and then prints the second string of the matche
 In this case, that will be the name of the read. Then it will print the third string on a new line (the nucleotides).
 This will occur for all lines starting with `S`, producing a typical FASTA format file.
 
-We will do that with both haplotype files produced by hifiasm.
+We will do this with both haplotype files produced by hifiasm.
 
 ```
 # haplotype 1
