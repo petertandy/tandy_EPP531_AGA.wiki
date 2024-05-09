@@ -49,7 +49,7 @@ Correct any apparent issues with the assembly using Juicebox, then generate a co
 bash /pickett_shared/software/3d-dna-201008/run-asm-pipeline-post-review.sh -r Your_Assembly.final.review.assembly Your_Assembly.fasta merged_nodups.txt
 ```
 
-Rerun juicer with your new `merged_nodups.txt` from this step, visualize with Juicebox, and repeat until satisfied.
+Rerun 3D-DNA with your new `merged_nodups.txt` from this step, visualize and edit with Juicebox again as needed, and repeat until satisfied.
 
 
 ## Assessing Completeness
