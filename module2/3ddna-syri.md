@@ -76,14 +76,14 @@ ln -s path/to/hap?_subset_9.fasta .
 Align the two haplotype sequences using minimap2.
 
 ``` bash
-minimap2 -ax asm5 -t 5 hap1_subset_9.fa hap1_subset_9.fa > hap1-vs-hap2.sam
+minimap2 -a -x asm5 --eqx -t 5 hap1_subset_9.fa hap1_subset_9.fa > hap1-vs-hap2.sam
 ```
 
 
 Convert SAM to BAM
 
 ``` bash
-samtools view -O BAM -o Dogwood_hap1-vs-hap2.bam  hap1-vs-hap2.sam > Dogwood_hap1-vs-hap2_Chr9.bam
+samtools view -O BAM -o Dogwood_hap1-vs-hap2.bam  hap1-vs-hap2.sam
 ```
 
 
